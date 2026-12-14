@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       owner:
-        description: "Optional RubyGems.org owner ID (for pending Trusted Publisher OIDC)"
+        description: "RubyGems.org owner ID (for pending Trusted Publisher OIDC)"
         required: false
-        default: ""
+        default: "258362"
 
 jobs:
   publish:
@@ -54,4 +54,4 @@ jobs:
         if: steps.auth_mode.outputs.mode == 'oidc'
         uses: rubygems/release-gem@v1
         with:
-          owner: ${{ inputs.owner || '' }}
+          owner: ${{ inputs.owner || '258362' }}
