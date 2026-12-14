@@ -1,0 +1,57 @@
+name: Publish Gem
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      owner:
+        description: "Optional RubyGems.org owner ID (for pending Trusted Publisher OIDC)"
+        required: false
+        default: ""
+
+jobs:
+  publish:
+    name: Test and publish autotouch gem
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Run Minitest suite
+        run: bundle exec rake test
+
+      - name: Determine RubyGems authentication mode
+        id: auth_mode
+        env:
+          RUBYGEMS_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+        run: |
+          if [ -n "$RUBYGEMS_API_KEY" ]; then
+            echo "mode=api_key" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=oidc" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push gem via RUBYGEMS_API_KEY
+        if: steps.auth_mode.outputs.mode == 'api_key'
+        env:
+          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+        run: |
+          gem build --strict autotouch.gemspec
+          gem push autotouch-*.gem
+
+      - name: Publish gem via RubyGems Trusted Publishing (OIDC)
+        if: steps.auth_mode.outputs.mode == 'oidc'
+        uses: rubygems/release-gem@v1
+        with:
+          owner: ${{ inputs.owner || '' }}
