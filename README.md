@@ -2,7 +2,7 @@
 
 Official Ruby SDK for [Autotouch AI](https://www.autotouch.ai) — the outbound harness for AI sales engagement.
 
-Autotouch is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.
+Autotouch is the outbound harness that puts account research, buying signals, verified emails and mobile numbers, multichannel sequences, a parallel dialer (up to 6 lines at once), and a unified inbox in one workspace—so both AI agents and reps work from the full context, whether you automate outreach or keep rep approval in the loop.
 
 Built for teams that integrate outbound with their own systems, the `autotouch` gem wraps the [Autotouch REST API](https://www.autotouch.ai/docs/api/quickstart) with zero external runtime dependencies—pure Ruby stdlib (`net/http`, `json`, and `uri`).
 
