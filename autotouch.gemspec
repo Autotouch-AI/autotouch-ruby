@@ -9,11 +9,11 @@ Gem::Specification.new do |spec|
   spec.email = ["nic@autotouch.ai"]
 
   spec.summary = "Official Ruby SDK for Autotouch AI — AI-first sales engagement platform."
-  spec.description = "Autotouch is the AI-first sales engagement platform for growing sales teams. " \
-                     "AI agents research accounts, find verified emails and mobiles, build sequences " \
-                     "and queue parallel-dialer calls. Reps approve every email and message before " \
-                     "it goes out, and have the conversations. This gem provides a zero-dependency " \
-                     "Ruby client for the Autotouch REST API."
+  spec.description = "Autotouch is the AI-first sales engagement platform that brings all the right " \
+                     "outbound context into one place for growing sales teams—account research, buying " \
+                     "signals, verified emails and mobiles, multichannel sequences, a parallel dialer " \
+                     "(up to 6 lines), and CRM history together, whether you automate outreach or keep " \
+                     "rep approval in the loop. Zero-dependency Ruby client for the Autotouch REST API."
   spec.homepage = "https://www.autotouch.ai"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1.0"
